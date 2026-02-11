@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sylvia's Birthday App 🎂</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f8f8f8;
+}
+
+.app {
+    max-width: 420px;
+    margin: auto;
+    min-height: 100vh;
+    background: white;
+    box-shadow: 0 0 25px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.header {
+    background: linear-gradient(135deg, #ff4b7d, #ff8fab);
+    color: white;
+    padding: 25px 20px 40px 20px;
+    text-align: center;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    margin-top: -60px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.section {
+    padding: 20px;
+}
+
+.card {
+    background: #fff0f5;
+    padding: 18px;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 18px;
+    color: #ff4b7d;
+}
+
+.gallery {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.gallery img {
+    height: 200px;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff4b7d, #ff8fab);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.love-letter {
+    display: none;
+    margin-top: 15px;
+    font-style: italic;
+    color: #444;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="header">
+        <h1>🎉 Happy Birthday 🎂</h1>
+        <p>Sylvia Chepkemoi 💖</p>
+    </div>
+
+    <div style="text-align:center;">
+        <!-- Save first image as sylvia1.jpg in same folder -->
+        <img src="sylvia1.jpg" class="profile-pic" alt="Sylvia">
+    </div>
+
+    <div class="section">
+
+        <div class="card">
+            <h2>💌 Special Message</h2>
+            <p>Today we celebrate a beautiful soul, a graceful queen, and a heart full of kindness.</p>
+            <button onclick="showLetter()">Open Love Letter</button>
+            <div class="love-letter" id="letter">
+                Sylvia, your smile lights up every room and your presence makes life brighter. May this new year bring success, happiness, endless love, and dreams fulfilled. You are truly special. 🌹✨
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📸 Beautiful Moments</h2>
+            <div class="gallery">
+                <!-- Save second image as sylvia2.jpg in same folder -->
+                <img src="sylvia1.jpg" alt="Sylvia Memory">
+                <img src="sylvia2.jpg" alt="Sylvia Portrait">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Made with ❤️ just for Sylvia Chepkemoi
+    </div>
+
+</div>
+
+<script>
+function showLetter() {
+    document.getElementById('letter').style.display = 'block';
+}
+
+let isPlaying = false;
+let player;
+
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('ytplayer');
+}
+
+function toggleMusic() {
+    if (!player) return;
+
+    if (isPlaying) {
+        player.pauseVideo();
+        document.getElementById('musicBtn').innerText = 'Play';
+    } else {
+        player.playVideo();
+        document.getElementById('musicBtn').innerText = 'Pause';
+    }
+    isPlaying = !isPlaying;
+}
+</script>
+
+
+
+<!-- Visible Music Player -->
+<div style="position:fixed; bottom:20px; left:50%; transform:translateX(-50%); width:90%; max-width:380px;">
+    <div style="background:white; padding:10px 15px; border-radius:30px; box-shadow:0 8px 20px rgba(0,0,0,0.2); display:flex; align-items:center; justify-content:space-between;">
+        <span style="font-size:14px; color:#ff4b7d; font-weight:bold;">🎵 Birthday Song</span>
+        <button onclick="toggleMusic()" id="musicBtn" style="padding:8px 16px; border:none; border-radius:20px; background:#ff4b7d; color:white; font-size:14px; cursor:pointer;">Play</button>
+    </div>
+</div>
+
+<div style="position:fixed; bottom:20px; left:50%; transform:translateX(-50%); width:90%; max-width:380px;">
+    <div style="background:white; padding:12px 15px; border-radius:30px; box-shadow:0 8px 20px rgba(0,0,0,0.2); text-align:center;">
+        <div style="font-size:14px; color:#ff4b7d; font-weight:bold; margin-bottom:8px;">🎵 Nviiri – Birthday Song</div>
+        <audio id="birthdayAudio" controls style="width:100%; border-radius:20px;">
+            <source src="Nviiri the Storyteller - Birthday Song ft. Sauti Sol, Bensoul _ Khaligraph Jones (Official Video).mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+</div>
+
+</body>
+</html>
